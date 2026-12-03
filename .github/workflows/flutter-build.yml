@@ -185,10 +185,10 @@ jobs:
           grep -q "\"$RS_SERVER\"" $CFG || { echo "ERRORE: server non impostato"; exit 1; }
           grep -q "RS_PUB_KEY: &str = \"$RS_KEY\"" $CFG || { echo "ERRORE: chiave non impostata"; exit 1; }
           # Disattiva il controllo aggiornamenti (eviterebbe di installare il RustDesk ufficiale)
-          perl -0pi -e 's/(pub async fn do_check_software_update\(\)[^{]*\{\n)/$1    if true {\n        return Ok(());\n    }\n/' src/common.rs
+          perl -0pi -e 's/(pub async fn do_check_software_update\(\)[^{]*\{\r?\n)/$1    if true {\n        return Ok(());\n    }\n/' src/common.rs
           grep -A1 'pub async fn do_check_software_update' src/common.rs | grep -q 'if true' || { echo "ERRORE: aggiornamenti non disattivati"; exit 1; }
           # Versione clienti: solo in entrata
-          perl -0pi -e 's/(pub fn is_incoming_only\(\) -> bool \{).*?\n\}/$1\n    true\n}/s' $CFG
+          perl -0pi -e 's/(pub fn is_incoming_only\(\) -> bool \{).*?\r?\n\}/$1\n    true\n}/s' $CFG
           grep -A1 'pub fn is_incoming_only' $CFG | grep -q 'true' || { echo "ERRORE: solo in entrata non applicato"; exit 1; }
           echo "Personalizzazione Comunitec applicata"
       - name: Imposta icona e logo Comunitec
@@ -966,10 +966,10 @@ jobs:
           grep -q "\"$RS_SERVER\"" $CFG || { echo "ERRORE: server non impostato"; exit 1; }
           grep -q "RS_PUB_KEY: &str = \"$RS_KEY\"" $CFG || { echo "ERRORE: chiave non impostata"; exit 1; }
           # Disattiva il controllo aggiornamenti (eviterebbe di installare il RustDesk ufficiale)
-          perl -0pi -e 's/(pub async fn do_check_software_update\(\)[^{]*\{\n)/$1    if true {\n        return Ok(());\n    }\n/' src/common.rs
+          perl -0pi -e 's/(pub async fn do_check_software_update\(\)[^{]*\{\r?\n)/$1    if true {\n        return Ok(());\n    }\n/' src/common.rs
           grep -A1 'pub async fn do_check_software_update' src/common.rs | grep -q 'if true' || { echo "ERRORE: aggiornamenti non disattivati"; exit 1; }
           # Versione clienti: solo in entrata
-          perl -0pi -e 's/(pub fn is_incoming_only\(\) -> bool \{).*?\n\}/$1\n    true\n}/s' $CFG
+          perl -0pi -e 's/(pub fn is_incoming_only\(\) -> bool \{).*?\r?\n\}/$1\n    true\n}/s' $CFG
           grep -A1 'pub fn is_incoming_only' $CFG | grep -q 'true' || { echo "ERRORE: solo in entrata non applicato"; exit 1; }
           echo "Personalizzazione Comunitec applicata"
       - name: Imposta icona e logo Comunitec
